@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>한국어 여행 — 韓語旅遊隨身聽</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ec;--bg2:#ece8e1;--surface:#fff;--surface2:#faf8f5;
+  --border:#dfd9d0;--border2:#c9c2b7;
+  --ink:#1c1814;--ink2:#5c5349;--ink3:#9e9288;
+  --blue:#2563eb;--blue-lt:#eff4ff;--blue-mid:#c7d9fd;--blue-glow:rgba(37,99,235,.15);
+  --green:#16a34a;--green-lt:#f0fdf4;--green-mid:#bbf7d0;
+  --amber:#d97706;--amber-lt:#fffbeb;
+  --red:#dc2626;--red-lt:#fef2f2;
+  --peach:#e07a5f;--peach-lt:#fdf1ee;
+  --radius:16px;--radius-sm:10px;--radius-xs:6px;
+  --shadow-sm:0 1px 3px rgba(28,24,20,.07),0 2px 8px rgba(28,24,20,.04);
+  --shadow-md:0 4px 16px rgba(28,24,20,.09);
+  --shadow-lg:0 8px 32px rgba(28,24,20,.13);
+  --flip-dur:.48s;--trans:.18s ease;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans TC','Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;background-image:radial-gradient(ellipse at 15% 10%,rgba(37,99,235,.05) 0%,transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(224,122,95,.05) 0%,transparent 55%)}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+
+/* header */
+header{position:sticky;top:0;z-index:300;background:rgba(244,241,236,.9);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border)}
+.hdr{max-width:780px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.logo-box{width:36px;height:36px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-ko{font-family:'Noto Sans KR',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--ink3);text-transform:uppercase}
+.logo-zh{font-family:'DM Serif Display',serif;font-size:16px;color:var(--ink)}
+.speed-wrap{display:flex;align-items:center;gap:6px}
+.speed-lbl{font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:1px;text-transform:uppercase}
+.speed-grp{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:3px;gap:2px;box-shadow:var(--shadow-sm)}
+.sp{border:none;background:none;color:var(--ink3);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;transition:var(--trans);white-space:nowrap}
+.sp.on{background:var(--ink);color:#fff;box-shadow:0 2px 6px rgba(28,24,20,.2)}
+.sp:not(.on):hover{color:var(--ink)}
+@media(max-width:480px){.speed-lbl{display:none}.sp{padding:4px 8px;font-size:10px}.logo-zh{font-size:14px}}
+
+/* wrap */
+.wrap{max-width:780px;margin:0 auto;padding:20px 14px 100px}
+
+/* mode row */
+.mode-row{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.mode-row::-webkit-scrollbar{display:none}
+.mode-btn{flex-shrink:0;border:1.5px solid var(--border);background:var(--surface);color:var(--ink2);font-size:13px;font-weight:700;padding:9px 16px;border-radius:30px;transition:var(--trans);display:flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);white-space:nowrap}
+.mode-btn.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:var(--shadow-md)}
+.mode-btn:not(.on):hover{border-color:var(--ink2);color:var(--ink)}
+
+/* tabs */
+.tabs-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px;padding-bottom:2px}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;border:1.5px solid var(--border);background:var(--surface);color:var(--ink2);font-size:13px;font-weight:700;padding:8px 14px;border-radius:30px;transition:var(--trans);display:flex;align-items:center;gap:5px;box-shadow:var(--shadow-sm);white-space:nowrap}
+.tab-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 12px var(--blue-glow)}
+.tab-btn:not(.on):hover{border-color:var(--ink3);color:var(--ink)}
+.tab-del{display:none;width:16px;height:16px;background:rgba(220,38,38,.12);color:var(--red);border-radius:50%;font-size:10px;font-weight:900;align-items:center;justify-content:center;margin-left:2px;border:none;transition:var(--trans)}
+.tab-del:hover{background:var(--red);color:#fff}
+body.edit-cats .tab-del{display:flex}
+.tab-add{flex-shrink:0;border:1.5px dashed var(--border2);background:transparent;color:var(--ink3);font-size:13px;font-weight:700;padding:8px 14px;border-radius:30px;transition:var(--trans);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.tab-add:hover{border-color:var(--blue);color:var(--blue)}
+.tab-edit-toggle{flex-shrink:0;border:1.5px solid var(--border);background:var(--surface);color:var(--ink3);font-size:12px;font-weight:700;padding:8px 12px;border-radius:30px;transition:var(--trans);white-space:nowrap}
+.tab-edit-toggle:hover{border-color:var(--amber);color:var(--amber)}
+body.edit-cats .tab-edit-toggle{border-color:var(--amber);color:var(--amber);background:var(--amber-lt)}
+
+/* translate box */
+.translate-box{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:20px;box-shadow:var(--shadow-sm);transition:border-color var(--trans)}
+.translate-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-glow)}
+.tx-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.tx-row{display:flex;gap:8px;align-items:flex-end}
+.tx-input{flex:1;border:1.5px solid var(--border);background:var(--bg2);border-radius:var(--radius-sm);padding:10px 14px;font-size:14px;color:var(--ink);resize:none;outline:none;transition:border-color var(--trans);min-height:44px;max-height:120px;overflow-y:auto;line-height:1.5}
+.tx-input::placeholder{color:var(--ink3)}
+.tx-input:focus{border-color:var(--blue);background:var(--surface)}
+.tx-go{border:none;background:var(--blue);color:#fff;border-radius:var(--radius-sm);padding:0 18px;height:44px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;transition:var(--trans);white-space:nowrap;flex-shrink:0;box-shadow:0 2px 8px var(--blue-glow)}
+.tx-go:hover{background:#1d4ed8;transform:translateY(-1px)}
+.tx-go:active{transform:none}
+.tx-go:disabled{background:var(--border2);box-shadow:none;cursor:not-allowed;transform:none}
+.tx-result{margin-top:14px;display:none;animation:fadeIn .25s ease}
+.tx-result.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.tx-kr{font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:700;color:var(--blue);margin-bottom:4px;line-height:1.4}
+.tx-ro{font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:10px}
+.tx-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tx-act-btn{border:1.5px solid var(--border);background:var(--surface2);color:var(--ink2);font-size:12px;font-weight:700;padding:6px 14px;border-radius:20px;transition:var(--trans);display:flex;align-items:center;gap:5px}
+.tx-act-btn:hover{border-color:var(--blue);color:var(--blue)}
+.tx-act-btn.save-btn{border-color:var(--green);color:var(--green);background:var(--green-lt)}
+.tx-act-btn.save-btn:hover{background:var(--green);color:#fff}
+.tx-loading{display:none;align-items:center;gap:8px;font-size:13px;color:var(--ink3);margin-top:10px}
+.tx-loading.show{display:flex}
+.spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tx-error{display:none;margin-top:10px;color:var(--red);font-size:13px;font-weight:600;background:var(--red-lt);border:1px solid rgba(220,38,38,.2);border-radius:var(--radius-xs);padding:8px 12px}
+.tx-error.show{display:block}
+
+/* info bar */
+.info-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.info-chip{font-size:11px;color:var(--ink3);font-weight:600;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 10px;display:flex;align-items:center;gap:4px}
+.info-chip strong{color:var(--ink)}
+.chip-dot{width:5px;height:5px;border-radius:50%;background:var(--blue)}
+
+/* learn card */
+.learn-list{display:flex;flex-direction:column;gap:9px}
+.pc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 14px 14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-sm);transition:border-color var(--trans),box-shadow var(--trans),transform var(--trans),opacity var(--trans);animation:slideUp .28s both;position:relative}
+.pc:hover{border-color:var(--blue);box-shadow:0 3px 18px var(--blue-glow);transform:translateY(-1px)}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pc.dragging{opacity:.4;transform:scale(.97)}
+.pc.drag-over{border-color:var(--blue);background:var(--blue-lt)}
+.drag-handle{color:var(--border2);font-size:14px;cursor:grab;padding:4px;flex-shrink:0;user-select:none}
+.drag-handle:active{cursor:grabbing}
+.pc-num{font-family:'DM Serif Display',serif;font-size:20px;color:var(--border2);min-width:26px;text-align:center;flex-shrink:0;user-select:none}
+.pc-body{flex:1;min-width:0}
+.pc-zh{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px;line-height:1.4}
+.pc-kr{font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:700;color:var(--blue);margin-bottom:2px;letter-spacing:.3px;line-height:1.4}
+.pc-ro{font-size:10px;color:var(--ink3);font-style:italic}
+.pc-acts{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:13px;transition:var(--trans);flex-shrink:0}
+.icon-btn:hover{transform:scale(1.1)}
+.play-btn{color:var(--blue)}
+.play-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 10px var(--blue-glow)}
+.play-btn.playing{background:var(--blue);border-color:var(--blue);color:#fff;animation:beatPulse .9s infinite}
+@keyframes beatPulse{0%,100%{box-shadow:0 0 0 0 var(--blue-glow)}50%{box-shadow:0 0 0 7px transparent}}
+.fav-btn{color:var(--border2)}
+.fav-btn.on{color:#f59e0b;border-color:#f59e0b;background:#fffbeb}
+.fav-btn:hover{border-color:#f59e0b;background:#fffbeb;color:#f59e0b}
+.move-wrap{position:relative}
+.move-btn{color:var(--ink3)}
+.move-btn:hover{border-color:var(--ink3);color:var(--ink)}
+.move-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:6px;box-shadow:var(--shadow-lg);z-index:200;min-width:160px;animation:dropIn .18s ease}
+.move-menu.open{display:block}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.move-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-xs);font-size:13px;font-weight:600;color:var(--ink2);background:none;border:none;width:100%;text-align:left;transition:var(--trans);white-space:nowrap}
+.move-item:hover{background:var(--blue-lt);color:var(--blue)}
+.move-item.current{color:var(--ink3);pointer-events:none;opacity:.5}
+.del-btn{color:var(--red);display:none}
+.del-btn.show{display:flex}
+.del-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* challenge */
+.challenge-intro{display:flex;align-items:center;gap:8px;background:var(--blue-lt);border:1px solid var(--blue-mid);border-radius:var(--radius-sm);padding:10px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:16px}
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.flip-card{perspective:1100px;height:152px;cursor:pointer;animation:slideUp .3s both}
+.flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform var(--flip-dur) cubic-bezier(.4,2.2,.55,.9)}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 16px;text-align:center}
+.flip-front{background:var(--surface);border:1.5px solid var(--border);box-shadow:var(--shadow-sm);transition:border-color var(--trans)}
+.flip-card:hover .flip-front{border-color:var(--blue)}
+.f-tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink3)}
+.f-zh{font-size:17px;font-weight:700;color:var(--ink);line-height:1.35}
+.f-hint{font-size:10px;color:var(--ink3);margin-top:2px}
+.flip-back{background:linear-gradient(145deg,var(--blue-lt),#dce8fe);border:1.5px solid var(--blue-mid);box-shadow:0 4px 18px var(--blue-glow);transform:rotateY(180deg)}
+.b-kr{font-family:'Noto Sans KR',sans-serif;font-size:19px;font-weight:700;color:#1e40af;line-height:1.35}
+.b-ro{font-size:10px;color:#60a5fa;font-style:italic}
+.b-play{margin-top:6px;padding:5px 16px;background:var(--blue);color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;transition:var(--trans);box-shadow:0 2px 8px var(--blue-glow)}
+.b-play:hover{transform:scale(1.06);background:#1d4ed8}
+.b-play.playing{background:#1d4ed8;animation:beatPulse .9s infinite}
+
+/* modals */
+.overlay{display:none;position:fixed;inset:0;background:rgba(28,24,20,.45);backdrop-filter:blur(4px);z-index:500;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius);padding:24px;width:100%;max-width:380px;box-shadow:var(--shadow-lg);animation:modalIn .22s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);margin-bottom:16px}
+.modal-label{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:6px;display:block;margin-top:12px}
+.modal-input{width:100%;border:1.5px solid var(--border);background:var(--bg2);border-radius:var(--radius-xs);padding:10px 14px;font-size:14px;color:var(--ink);outline:none;transition:border-color var(--trans)}
+.modal-input:focus{border-color:var(--blue)}
+.modal-select{width:100%;border:1.5px solid var(--border);background:var(--bg2);border-radius:var(--radius-xs);padding:10px 14px;font-size:14px;color:var(--ink);outline:none;transition:border-color var(--trans);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239e9288' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.modal-select:focus{border-color:var(--blue)}
+.emoji-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.emoji-opt{width:36px;height:36px;border:1.5px solid var(--border);background:var(--bg2);border-radius:8px;font-size:18px;display:flex;align-items:center;justify-content:center;transition:var(--trans);cursor:pointer}
+.emoji-opt.picked{border-color:var(--blue);background:var(--blue-lt);transform:scale(1.1)}
+.modal-btns{display:flex;gap:8px;margin-top:18px;justify-content:flex-end}
+.btn-cancel{border:1.5px solid var(--border);background:var(--surface2);color:var(--ink2);font-size:13px;font-weight:700;padding:8px 18px;border-radius:30px;transition:var(--trans)}
+.btn-cancel:hover{border-color:var(--ink3)}
+.btn-confirm{border:none;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:8px 20px;border-radius:30px;transition:var(--trans);box-shadow:0 2px 8px var(--blue-glow)}
+.btn-confirm:hover{background:#1d4ed8;transform:translateY(-1px)}
+.save-preview{background:var(--blue-lt);border:1px solid var(--blue-mid);border-radius:var(--radius-xs);padding:10px 14px;margin-bottom:4px}
+
+/* toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;padding:8px 20px;border-radius:30px;font-size:12px;font-weight:700;opacity:0;transition:all .25s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--shadow-md)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.tx-source-local{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:var(--green-lt);color:var(--green);border:1px solid var(--green-mid);border-radius:20px;padding:3px 10px}
+.tx-source-api{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:var(--blue-lt);color:var(--blue);border:1px solid var(--blue-mid);border-radius:20px;padding:3px 10px}
+/* search results list */
+.tx-local-list{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.tx-local-item{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;cursor:pointer;transition:var(--trans)}
+.tx-local-item:hover{border-color:var(--blue);background:var(--blue-lt)}
+.tx-local-item .li-zh{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:3px}
+.tx-local-item .li-kr{font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;color:var(--blue)}
+.tx-local-item .li-ro{font-size:10px;color:var(--ink3);font-style:italic}
+.tx-local-more{font-size:11px;color:var(--ink3);text-align:center;padding:4px}
+
+.empty-state{text-align:center;padding:48px 20px;color:var(--ink3);font-size:14px;line-height:1.7}
+.empty-state .big{font-size:36px;margin-bottom:12px}
+
+@media(max-width:480px){
+  .ch-grid{grid-template-columns:1fr}
+  .flip-card{height:140px}
+  .f-zh{font-size:15px}.b-kr{font-size:17px}
+  .pc-kr{font-size:14px}
+  .pc-acts{gap:3px}
+  .icon-btn{width:30px;height:30px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-box">🇰🇷</div>
+      <div>
+        <div class="logo-ko">Korean Travel</div>
+        <div class="logo-zh">韓語旅遊隨身聽</div>
+      </div>
+    </div>
+    <div class="speed-wrap">
+      <span class="speed-lbl">語速</span>
+      <div class="speed-grp">
+        <button class="sp on" data-r="1.0">正常</button>
+        <button class="sp" data-r="0.7">慢速</button>
+        <button class="sp" data-r="0.4">極慢</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mode-row" id="modeRow">
+    <button class="mode-btn on" data-m="learn">📖 學習模式</button>
+    <button class="mode-btn" data-m="challenge">🎯 挑戰模式</button>
+  </div>
+
+  <!-- 翻譯框 -->
+  <div class="translate-box" id="txBox">
+    <div class="tx-label">🔍 搜尋 ／ 翻譯 — 先比對句庫，找不到再呼叫 Google 翻譯</div>
+    <div class="tx-row">
+      <textarea class="tx-input" id="txInput" placeholder="輸入中文句子或關鍵字，例如：廁所、退稅、幫我叫計程車⋯" rows="1"></textarea>
+      <button class="tx-go" id="txGo">翻譯 ▶</button>
+    </div>
+    <div class="tx-loading" id="txLoading"><div class="spinner"></div>翻譯中⋯</div>
+    <div class="tx-error" id="txError"></div>
+    <div class="tx-result" id="txResult">
+      <div class="tx-kr" id="txKr"></div>
+      <div class="tx-ro" id="txRo"></div>
+      <div id="txSource" style="display:none;margin-bottom:10px"></div>
+      <div class="tx-actions">
+        <button class="tx-act-btn" id="txPlay">▶ 播放發音</button>
+        <button class="tx-act-btn save-btn" id="txSave">★ 收藏此句</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分頁列 -->
+  <div class="tabs-bar" id="tabsBar"></div>
+  <div class="info-bar" id="infoBar"></div>
+  <div id="cardsEl"></div>
+</div>
+
+<!-- Modal：新增/編輯分類 -->
+<div class="overlay" id="catModal">
+  <div class="modal">
+    <div class="modal-title" id="catModalTitle">新增分類</div>
+    <label class="modal-label">分類名稱</label>
+    <input class="modal-input" id="catNameInput" placeholder="例如：市場、景點、急救⋯" maxlength="16">
+    <label class="modal-label">選一個表情符號</label>
+    <div class="emoji-row" id="emojiRow"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" id="catCancel">取消</button>
+      <button class="btn-confirm" id="catConfirm">確認新增</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal：收藏翻譯句 -->
+<div class="overlay" id="saveModal">
+  <div class="modal">
+    <div class="modal-title">收藏此句</div>
+    <div class="save-preview">
+      <div style="font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:700;color:var(--blue)" id="savePreviewKr"></div>
+      <div style="font-size:11px;color:var(--ink3);font-style:italic" id="savePreviewRo"></div>
+    </div>
+    <label class="modal-label">儲存到哪個分類？</label>
+    <select class="modal-select" id="saveCatSelect"></select>
+    <div class="modal-btns">
+      <button class="btn-cancel" id="saveCancel">取消</button>
+      <button class="btn-confirm" id="saveConfirm">確認收藏</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ─────────── 工具 ─────────── */
+function uid(){ return Math.random().toString(36).slice(2,9) }
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+/* ─────────── 羅馬拼音轉換（基礎韓文 RR 音譯） ─────────── */
+/*
+  Google Translate 的 /transliterate 端點回傳的即是 RR 羅馬拼音，
+  我們直接從翻譯 API 的第二個 JSON 欄位取出即可。
+  此函式作為備用 fallback，當 API 未回傳音譯時使用。
+*/
+function koreanToRomanFallback(text){
+  // 基本韓文字母羅馬拼音對照（RR 系統，常見字母）
+  const initials=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const vowels=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const finals=['','g','kk','gs','n','nj','nh','d','l','lg','lm','lb','ls','lt','lp','lh','m','b','bs','s','ss','ng','j','ch','k','t','p','h'];
+  let result='';
+  for(let i=0;i<text.length;i++){
+    const cp=text.charCodeAt(i);
+    if(cp>=0xAC00&&cp<=0xD7A3){
+      const base=cp-0xAC00;
+      const ini=Math.floor(base/588);
+      const vow=Math.floor((base%588)/28);
+      const fin=base%28;
+      result+=initials[ini]+vowels[vow]+(fin?finals[fin]:'');
+    } else {
+      result+=text[i];
+    }
+  }
+  return result;
+}
+
+/* ─────────── 預設句庫（200+ 句） ─────────── */
+function mkItem(zh,kr,ro){return{id:uid(),zh,kr,ro}}
+
+const DEFAULTS={
+  airport:{label:'機場・交通',emoji:'✈️',items:[
+    mkItem('我要辦理入境手續','입국 수속을 하고 싶어요','Ipguk suseogeul hago sipeoyo'),
+    mkItem('請問護照審查在哪裡？','여권 심사는 어디예요?','Yeokkwon simsaneun eodiyeyo?'),
+    mkItem('這是我的護照','이게 제 여권이에요','Ige je yeokkwonieyo'),
+    mkItem('我來觀光旅遊','관광하러 왔어요','Gwangwangharyeo wasseoyo'),
+    mkItem('我會待 7 天','7일 동안 머물 거예요','Chilil dongan meomul geoyeyo'),
+    mkItem('請問前往首爾的巴士在哪搭？','서울 가는 버스는 어디서 타요?','Seoul ganeun beoseuneun eodiseo tayo?'),
+    mkItem('請問機場快線地鐵站怎麼走？','공항철도역은 어떻게 가요?','Gonghangcheoldo-yeogeun eotteoke gayo?'),
+    mkItem('到首爾車站需要多久？','서울역까지 얼마나 걸려요?','Seoul-yeokkkaji eolmana geollyeoyo?'),
+    mkItem('請給我一張 T-Money 卡','T머니 카드 한 장 주세요','T-meoni kadeu han jang juseyo'),
+    mkItem('請幫我叫計程車','택시를 불러 주세요','Taeksireul bulleo juseyo'),
+    mkItem('請載我去這個地址','이 주소로 가 주세요','I jusoro ga juseyo'),
+    mkItem('我的行李箱不見了','제 여행 가방을 잃어버렸어요','Je yeohaeng gabangeul ireobeolyeosseoyo'),
+    mkItem('行李在哪裡領取？','수하물은 어디서 찾아요?','Suhamureun eodiseo chajayo?'),
+    mkItem('這是我的入境申報表','이게 제 입국 신고서예요','Ige je ipguk singoseo yeyo'),
+    mkItem('我沒有東西需要申報','신고할 물건이 없어요','Singohol mulgeoni eopseoyo'),
+    mkItem('請問免稅店在哪裡？','면세점은 어디예요?','Myeonsejeomeun eodiyeyo?'),
+    mkItem('我要搭幾號巴士？','몇 번 버스를 타야 해요?','Myeot beon beosureul taya haeyo?'),
+    mkItem('最近的地鐵站在哪裡？','가장 가까운 지하철역이 어디예요?','Gajang gakkaun jihacheol-yeogi eodiyeyo?'),
+    mkItem('計程車資費多少？','택시 요금이 얼마예요?','Taeksi yogeumi eolmayeyo?'),
+    mkItem('請幫我開收據','영수증을 주세요','Yeongseujeungeul juseyo'),
+  ]},
+  restaurant:{label:'餐廳・購物',emoji:'🍽️',items:[
+    mkItem('請給我菜單','메뉴판 주세요','Menyupan juseyo'),
+    mkItem('我要點這個','이걸로 주세요','Igeolro juseyo'),
+    mkItem('這個多少錢？','이거 얼마예요?','Igeo eolmayeyo?'),
+    mkItem('不要加辣椒，謝謝','고추는 빼 주세요','Gochuneun ppae juseyo'),
+    mkItem('不要加大蒜','마늘은 빼 주세요','Maneureun ppae juseyo'),
+    mkItem('我對花生過敏','땅콩 알레르기가 있어요','Ddangkong allereugi ga isseoyo'),
+    mkItem('有沒有素食菜單？','채식 메뉴 있어요?','Chaesik menyu isseoyo?'),
+    mkItem('好吃！非常好吃！','맛있어요! 너무 맛있어요!','Massisseoyo! Neomu massisseoyo!'),
+    mkItem('請幫我結帳','계산해 주세요','Gyesanhae juseyo'),
+    mkItem('可以刷卡嗎？','카드 되나요?','Kadeu doenayo?'),
+    mkItem('請問可以退稅嗎？','세금 환급 받을 수 있어요?','Segeum hwangeup badeul su isseoyo?'),
+    mkItem('我需要退稅收據','세금 환급 영수증이 필요해요','Segeum hwangeup yeongseujeungi piryohaeyo'),
+    mkItem('太貴了！可以便宜一點嗎？','너무 비싸요! 좀 깎아 주세요','Neomu bissayo! Jom kkakka juseyo'),
+    mkItem('請給我一個購物袋','봉투 한 개 주세요','Bongttu han gae juseyo'),
+    mkItem('可以換貨嗎？','교환할 수 있어요?','Gyohwanhal su isseoyo?'),
+    mkItem('兩位，謝謝','두 명이요','Du myeong-iyo'),
+    mkItem('請問有位子嗎？','자리 있어요?','Jari isseoyo?'),
+    mkItem('我要外帶','포장해 주세요','Pojang hae juseyo'),
+    mkItem('請推薦一道招牌菜','추천 메뉴가 뭐예요?','Chucheon menyuga mwoyeyo?'),
+    mkItem('請給我一杯水','물 한 잔 주세요','Mul han jan juseyo'),
+    mkItem('再來一份，謝謝','하나 더 주세요','Hana deo juseyo'),
+    mkItem('這不是我點的','이건 제가 주문한 게 아니에요','Igeon jega jumunhan ge anieyo'),
+    mkItem('請問廁所在哪裡？','화장실이 어디예요?','Hwajangsiri eodiyeyo?'),
+    mkItem('這個在哪裡買？','이거 어디서 살 수 있어요?','Igeo eodiseo sal su isseoyo?'),
+    mkItem('有沒有打折？','할인 있어요?','Harin isseoyo?'),
+    mkItem('可以試穿嗎？','입어 봐도 돼요?','Ibeo bwado dwaeyo?'),
+    mkItem('有沒有其他顏色？','다른 색 있어요?','Dareun saek isseoyo?'),
+    mkItem('有沒有大一點的尺寸？','더 큰 사이즈 있어요?','Deo keun saijeu isseoyo?'),
+    mkItem('我要刷信用卡','신용카드로 계산할게요','Sinyong-kadeu ro gyesan halgeyo'),
+    mkItem('可以退款嗎？','환불 돼요?','Hwanbul dwaeyo?'),
+  ]},
+  hotel:{label:'飯店・入住',emoji:'🏨',items:[
+    mkItem('我要辦理入住','체크인하고 싶어요','Chekeuinhago sipeoyo'),
+    mkItem('我有預訂，名字是＿＿','예약했어요. 이름은 ___예요','Yeyakhaesseoyo. Ireumeun ___yeyo'),
+    mkItem('我要退房','체크아웃할게요','Chekeuauthalgeyo'),
+    mkItem('我的房間號碼是幾號？','제 방 번호가 몇 번이에요?','Je bang beonhoga myeot beonieyo?'),
+    mkItem('可以幫我寄存行李嗎？','짐을 맡아 주실 수 있어요?','Jimeul mata jusil su isseoyo?'),
+    mkItem('幾點可以領回行李？','짐은 몇 시에 찾을 수 있어요?','Jimeun myeot sie chajeul su isseoyo?'),
+    mkItem('Wi-Fi 密碼是什麼？','와이파이 비밀번호가 뭐예요?','Waipai bimilbeonhoga mwoyeyo?'),
+    mkItem('冷氣壞了，請幫我修','에어컨이 고장났어요. 고쳐 주세요','Eeokeoni gojangasseoyo. Gochyeo juseyo'),
+    mkItem('請再給我一條毛巾','수건 하나 더 주세요','Sugeon hana deo juseyo'),
+    mkItem('幫我訂早上 7 點的晨喚','아침 7시에 모닝콜 해 주세요','Achim ilgopsie moningkol hae juseyo'),
+    mkItem('請問早餐在哪裡用？','조식은 어디서 먹어요?','Josigeun eodiseo meogeoyo?'),
+    mkItem('我的房間很吵','제 방이 너무 시끄러워요','Je bangi neomu sikkeureowo yo'),
+    mkItem('能換一個安靜的房間嗎？','더 조용한 방으로 바꿔 주세요','Deo joyonghan banguro bakkweo juseyo'),
+    mkItem('熱水不夠熱','뜨거운 물이 안 나와요','Ddeugeoun muri an nawayo'),
+    mkItem('馬桶壞了','변기가 고장났어요','Byeongiga gojangasseoyo'),
+    mkItem('房間裡有蟑螂','방에 바퀴벌레가 있어요','Bange bakwibeolle ga isseoyo'),
+    mkItem('能不能提前入住？','일찍 체크인 할 수 있어요?','Iljjik cheukein hal su isseoyo?'),
+    mkItem('可以延遲退房嗎？','체크아웃을 늦출 수 있어요?','Chekeuauteul neutchul su isseoyo?'),
+    mkItem('請給我房間鑰匙','방 열쇠를 주세요','Bang yeolsoe reul juseyo'),
+    mkItem('我把鑰匙鎖在房間裡了','방 안에 열쇠를 두고 나왔어요','Bang ane yeolsoe reul dugo nawasseoyo'),
+    mkItem('請問有游泳池嗎？','수영장이 있어요?','Suyeongjangi isseoyo?'),
+    mkItem('請問有健身房嗎？','헬스장이 있어요?','Helseujang i isseoyo?'),
+    mkItem('請幫我叫計程車','택시를 불러 주세요','Taeksireul bulleo juseyo'),
+    mkItem('請問有附近的餐廳推薦嗎？','근처 맛집 추천해 주세요','Geuncheo matjip chucheonhae juseyo'),
+    mkItem('請幫我預訂餐廳','레스토랑을 예약해 주세요','Reseutoreang eul yeyakhae juseyo'),
+  ]},
+  lost:{label:'日常・求助',emoji:'🗺️',items:[
+    mkItem('我迷路了','길을 잃었어요','Gireul ireosseoyo'),
+    mkItem('請問這個地方怎麼走？','여기 어떻게 가나요?','Yeogi eotteoke ganayo?'),
+    mkItem('請問＿＿在哪裡？','___은/는 어디예요?','___eun/neun eodiyeyo?'),
+    mkItem('請帶我去最近的地鐵站','가장 가까운 지하철역에 데려다 주세요','Gajang gakkaun jihacheolyeoge deryeoda juseyo'),
+    mkItem('可以幫我在地圖上標示嗎？','지도에 표시해 주실 수 있어요?','Jidoe pyosihae jusil su isseoyo?'),
+    mkItem('這附近有便利商店嗎？','근처에 편의점이 있어요?','Geuncheoe pyeonuijeomi isseoyo?'),
+    mkItem('請再說一次','다시 한번 말해 주세요','Dasi hanbeon malhae juseyo'),
+    mkItem('請說慢一點','천천히 말해 주세요','Cheoncheonhi malhae juseyo'),
+    mkItem('我聽不懂','잘 모르겠어요','Jal moreugessseoyo'),
+    mkItem('你會說中文或英文嗎？','중국어나 영어 할 줄 아세요?','Junggugeona yeongeo hal jul aseyo?'),
+    mkItem('請幫我叫救護車','구급차를 불러 주세요','Gugeupchareul bulleo juseyo'),
+    mkItem('請幫我叫警察','경찰을 불러 주세요','Gyeongchareul bulleo juseyo'),
+    mkItem('我需要幫助','도움이 필요해요','Doumi piryohaeyo'),
+    mkItem('謝謝你','감사합니다','Gamsahamnida'),
+    mkItem('對不起，打擾您了','죄송합니다, 실례했습니다','Joesonghamnida, sillyehaessseumnida'),
+    mkItem('沒關係','괜찮아요','Gwaenchanayo'),
+    mkItem('我的錢包不見了','지갑을 잃어버렸어요','Jigabeul ireobeolyeosseoyo'),
+    mkItem('我的手機不見了','핸드폰을 잃어버렸어요','Haendeupon eul ireobeolyeosseoyo'),
+    mkItem('請帶我去最近的警察局','가장 가까운 경찰서에 데려다 주세요','Gajang gakkaun gyeongchalseoe deryeoda juseyo'),
+    mkItem('我需要翻譯','통역이 필요해요','Tongyeogi piryohaeyo'),
+    mkItem('我不舒服','몸이 안 좋아요','Momi an joayo'),
+    mkItem('請問這附近有藥局嗎？','근처에 약국이 있어요?','Geuncheoe yakgugi isseoyo?'),
+    mkItem('請問最近的醫院在哪裡？','가장 가까운 병원이 어디예요?','Gajang gakkaun byeonwoni eodiyeyo?'),
+    mkItem('我需要一個口譯員','통역사가 필요해요','Tongyeoksaga piryohaeyo'),
+    mkItem('請問台灣大使館在哪裡？','대만 대사관이 어디예요?','Daeman daesagwani eodiyeyo?'),
+  ]},
+  sightseeing:{label:'觀光・景點',emoji:'🎡',items:[
+    mkItem('幾點開門？','몇 시에 열어요?','Myeot sie yeoreoyo?'),
+    mkItem('幾點關門？','몇 시에 닫아요?','Myeot sie dadayo?'),
+    mkItem('入場費多少錢？','입장료가 얼마예요?','Ipjangnyo ga eolmayeyo?'),
+    mkItem('有沒有學生優惠？','학생 할인 있어요?','Haksaeng harin isseoyo?'),
+    mkItem('有沒有繁體中文的導覽手冊？','번체 중국어 안내 책자 있어요?','Beonche junggugeo annae chaekja isseoyo?'),
+    mkItem('可以在這裡拍照嗎？','여기서 사진 찍어도 돼요?','Yeogiseo sajin jjigeodo dwaeyo?'),
+    mkItem('請幫我拍一張照片','사진 한 장 찍어 주세요','Sajin han jang jjigeo juseyo'),
+    mkItem('這個景點幾點最適合參觀？','이 관광지는 몇 시에 방문하면 좋아요?','I gwangwangji neun myeot sie bangmunhamyeon joayo?'),
+    mkItem('廁所在哪裡？','화장실이 어디예요?','Hwajangshiri eodiyeyo?'),
+    mkItem('有沒有寄物箱？','물품 보관함이 있어요?','Mulpum bogwanhami isseoyo?'),
+    mkItem('導覽行程幾點開始？','가이드 투어는 몇 시에 시작해요?','Gaideu tueoneun myeot sie sijakaeyo?'),
+    mkItem('這裡有免費 Wi-Fi 嗎？','여기 무료 와이파이 있어요?','Yeogi muryo waipai isseoyo?'),
+    mkItem('這個地方有什麼特色？','이 장소의 특징이 뭐예요?','I jangso ui teukjingi mwoyeyo?'),
+    mkItem('去那邊需要多少時間？','거기까지 얼마나 걸려요?','Geogikkaji eolmana geollyeoyo?'),
+    mkItem('請問有沒有販售紀念品的地方？','기념품 파는 곳이 있어요?','Ginyeompum paneun gosi isseoyo?'),
+    mkItem('這個是什麼？','이게 뭐예요?','Ige mwoyeyo?'),
+    mkItem('這個歷史有多悠久？','이것은 역사가 얼마나 됐어요?','Igeoseun yeoksaga eolmana dwaesseoyo?'),
+    mkItem('今天有特別活動嗎？','오늘 특별 행사가 있어요?','Oneul teukbyeol haengsaga isseoyo?'),
+    mkItem('有沒有兒童票？','어린이 표 있어요?','Eorini pyo isseoyo?'),
+    mkItem('我想去漢江公園','한강공원에 가고 싶어요','Hangang-gongwone gago sipeoyo'),
+    mkItem('景福宮怎麼去？','경복궁은 어떻게 가요?','Gyeongbokgungeun eotteoke gayo?'),
+    mkItem('明洞在哪裡？','명동이 어디예요?','Myeongdongi eodiyeyo?'),
+    mkItem('弘大怎麼去？','홍대는 어떻게 가요?','Hongdaeneun eotteoke gayo?'),
+    mkItem('這裡可以穿韓服嗎？','여기서 한복 입을 수 있어요?','Yeogiseo hanbok ibeul su isseoyo?'),
+    mkItem('韓服體驗費用多少？','한복 체험 비용이 얼마예요?','Hanbok cheheom biyongi eolmayeyo?'),
+  ]},
+  transport:{label:'交通・地鐵',emoji:'🚇',items:[
+    mkItem('請問去仁川機場怎麼坐？','인천공항 가려면 어떻게 타요?','Incheon-gonghang garyeomyeon eotteoke tayo?'),
+    mkItem('請問幾號出口？','몇 번 출구예요?','Myeot beon chulgu yeyo?'),
+    mkItem('我坐錯方向了','반대 방향으로 잘못 탔어요','Bandae banghyang euro jalmot tasseoyo'),
+    mkItem('在哪裡換乘？','어디서 환승해요?','Eodiseo hwanseungaeyo?'),
+    mkItem('請問這班車到明洞嗎？','이 차가 명동으로 가요?','I chaga Myeongdong euro gayo?'),
+    mkItem('請給我一張單程票','편도 표 한 장 주세요','Pyeondo pyo han jang juseyo'),
+    mkItem('請給我一張來回票','왕복 표 한 장 주세요','Wangbok pyo han jang juseyo'),
+    mkItem('月票怎麼購買？','월 정기권은 어떻게 사요?','Wol jeonggigwon eun eotteoke sayo?'),
+    mkItem('這輛巴士有到東大門嗎？','이 버스가 동대문에 가요?','I beosu ga Dongdaemune gayo?'),
+    mkItem('請在這裡讓我下車','여기서 내려 주세요','Yeogiseo naeryeo juseyo'),
+    mkItem('下一站是哪裡？','다음 역은 어디예요?','Daeum yeogeun eodiyeyo?'),
+    mkItem('這班車幾點出發？','이 차는 몇 시에 출발해요?','I chaneun myeot sie chulbaraeyo?'),
+    mkItem('最後一班車幾點？','막차는 몇 시예요?','Makchaneun myeot siyeyo?'),
+    mkItem('請問有沒有夜間巴士？','야간 버스 있어요?','Yagan beosu isseoyo?'),
+    mkItem('高鐵車票怎麼購買？','KTX 표는 어떻게 사요?','KTX pyoneun eotteoke sayo?'),
+    mkItem('去釜山要幾個小時？','부산까지 몇 시간 걸려요?','Busankkkaji myeot sigan geollyeoyo?'),
+    mkItem('我想租腳踏車','자전거를 빌리고 싶어요','Jajeongeo reul billigo sipeoyo'),
+    mkItem('有沒有共享單車？','공유 자전거 있어요?','Gongyu jajeongeo isseoyo?'),
+    mkItem('計程車起跳多少錢？','택시 기본요금이 얼마예요?','Taeksi gibonyogeum i eolmayeyo?'),
+    mkItem('請打開導航去這個地址','이 주소로 네비게이션 켜 주세요','I jusoro nebigeisveon kyeo juseyo'),
+    mkItem('我需要轉乘幾次？','몇 번 환승해야 해요?','Myeot beon hwanseunghaeya haeyo?'),
+    mkItem('T-Money 卡怎麼儲值？','T머니 카드는 어떻게 충전해요?','T-meoni kadeuneun eotteoke chungjeon haeyo?'),
+    mkItem('我的卡餘額不足','카드 잔액이 부족해요','Kadeu janaegi bujokaeyo'),
+    mkItem('請問首爾站怎麼走？','서울역은 어떻게 가요?','Seoul-yeogeun eotteoke gayo?'),
+    mkItem('首爾地鐵一日券多少錢？','서울 지하철 1일권은 얼마예요?','Seoul jihacheol iril-gwon eun eolmayeyo?'),
+  ]},
+  food:{label:'美食・小吃',emoji:'🍱',items:[
+    mkItem('這是什麼菜？','이 음식은 뭐예요?','I eumsig eun mwoyeyo?'),
+    mkItem('辣嗎？','매워요?','Maewoyo?'),
+    mkItem('請不要加辣','맵지 않게 해 주세요','Maepji anke hae juseyo'),
+    mkItem('我想吃炸雞','치킨이 먹고 싶어요','Chikin i meokgo sipeoyo'),
+    mkItem('我想吃韓式烤肉','삼겹살이 먹고 싶어요','Samgyeopsal i meokgo sipeoyo'),
+    mkItem('我想吃部隊鍋','부대찌개가 먹고 싶어요','Budaejjigae ga meokgo sipeoyo'),
+    mkItem('我想吃冷麵','냉면이 먹고 싶어요','Naengmyeon i meokgo sipeoyo'),
+    mkItem('我想吃石鍋拌飯','돌솥비빔밥이 먹고 싶어요','Dolsotbibimbap i meokgo sipeoyo'),
+    mkItem('我想喝馬格利酒','막걸리를 마시고 싶어요','Makgeollireul masigo sipeoyo'),
+    mkItem('請給我一份辣炒年糕','떡볶이 하나 주세요','Ddeokbokki hana juseyo'),
+    mkItem('這是什麼口味？','이게 무슨 맛이에요?','Ige museun masieyeo?'),
+    mkItem('有沒有海鮮料理？','해물 요리 있어요?','Haemul yori isseoyo?'),
+    mkItem('有沒有豬腳？','족발 있어요?','Jokbal isseoyo?'),
+    mkItem('我想吃參雞湯','삼계탕이 먹고 싶어요','Samgyetang i meokgo sipeoyo'),
+    mkItem('請問這裡有賣打糕嗎？','여기 떡 팔아요?','Yeogi ddeok parayo?'),
+    mkItem('有沒有韓式炸醬麵？','짜장면 있어요?','Jjajangmyeon isseoyo?'),
+    mkItem('我想喝韓國燒酒','소주를 마시고 싶어요','Sojureul masigo sipeoyo'),
+    mkItem('請問這個套餐包含什麼？','이 세트에는 뭐가 포함돼요?','I seteu e neun mwoga pohamdwaeyo?'),
+    mkItem('請給我白飯','흰밥 주세요','Hwinbap juseyo'),
+    mkItem('請給我一碗味噌湯','된장찌개 주세요','Doenjang jjigae juseyo'),
+    mkItem('可以幫我加湯嗎？','국물 좀 더 주세요','Gungmul jom deo juseyo'),
+    mkItem('有沒有甜點？','디저트 있어요?','Dijeoteu isseoyo?'),
+    mkItem('我想點一個冰淇淋刨冰','빙수 하나 주세요','Bingsu hana juseyo'),
+    mkItem('請問有沒有兒童餐？','어린이 메뉴 있어요?','Eorini menyu isseoyo?'),
+    mkItem('可以幫我分裝嗎？','나눠 담아 주세요','Nanwo dama juseyo'),
+  ]},
+  health:{label:'健康・緊急',emoji:'🏥',items:[
+    mkItem('我需要看醫生','의사를 만나야 해요','Uisareul mannaya haeyo'),
+    mkItem('我頭很痛','머리가 아파요','Meoriga apayo'),
+    mkItem('我胃不舒服','배가 아파요','Baega apayo'),
+    mkItem('我腹瀉了','설사를 해요','Seolsareul haeyo'),
+    mkItem('我發燒了','열이 나요','Yeori nayo'),
+    mkItem('我過敏了','알레르기가 생겼어요','Allereugi ga saenggyeosseoyo'),
+    mkItem('我需要止痛藥','진통제가 필요해요','Jintongje ga piryohaeyo'),
+    mkItem('我需要退燒藥','해열제가 필요해요','Haeyeolje ga piryohaeyo'),
+    mkItem('我需要止瀉藥','지사제가 필요해요','Jisaje ga piryohaeyo'),
+    mkItem('請問有沒有中文說明書？','한국어 설명서 있어요?','Hangugeo seolmyeongseo isseoyo?'),
+    mkItem('我需要急救','응급 처치가 필요해요','Eunggeup cheoji ga piryohaeyo'),
+    mkItem('請幫我叫救護車','구급차를 불러 주세요','Gugeupchareul bulleo juseyo'),
+    mkItem('最近的醫院在哪裡？','가장 가까운 병원이 어디예요?','Gajang gakkaun byeongwon i eodiyeyo?'),
+    mkItem('我有旅遊保險','여행자 보험이 있어요','Yeohaengja boheom i isseoyo'),
+    mkItem('我需要處方箋','처방전이 필요해요','Cheobang jeoni piryohaeyo'),
+    mkItem('我對這個藥物過敏','이 약에 알레르기가 있어요','I yage allereugi ga isseoyo'),
+    mkItem('我有慢性病','만성 질환이 있어요','Manseong jilhwan i isseoyo'),
+    mkItem('我有糖尿病','당뇨가 있어요','Dangnyo ga isseoyo'),
+    mkItem('我有心臟病','심장병이 있어요','Simjangbyeongi isseoyo'),
+    mkItem('請幫我打電話給台灣大使館','대만 대사관에 전화해 주세요','Daeman daesagwane jeonhwahae juseyo'),
+    mkItem('我需要翻譯','통역이 필요해요','Tongyeogi piryohaeyo'),
+    mkItem('我想要確認這是什麼藥','이게 무슨 약인지 확인하고 싶어요','Ige museun yakinji hwagin hago sipeoyo'),
+    mkItem('請幫我打點滴','링거를 놔 주세요','Ringe reul nwa juseyo'),
+    mkItem('我扭傷了腳','발을 삐었어요','Bareul ppieosseoyo'),
+    mkItem('我被割傷了','베었어요','Beeosseoyo'),
+  ]},
+  shopping:{label:'市場・超市',emoji:'🛒',items:[
+    mkItem('這在哪裡買？','이거 어디서 사요?','Igeo eodiseo sayo?'),
+    mkItem('我要買韓國泡麵','한국 라면을 사고 싶어요','Hanguk ramyeoneul sago sipeoyo'),
+    mkItem('我要買韓國零食','한국 과자를 사고 싶어요','Hanguk gwajareul sago sipeoyo'),
+    mkItem('有沒有送禮盒裝？','선물 세트 있어요?','Seonmul seteu isseoyo?'),
+    mkItem('這個保存期限多久？','이거 유통기한이 얼마예요?','Igeo yutonggihan i eolmayeyo?'),
+    mkItem('有沒有試吃？','시식 할 수 있어요?','Sisik hal su isseoyo?'),
+    mkItem('這個成分是什麼？','이거 성분이 뭐예요?','Igeo seongbun i mwoyeyo?'),
+    mkItem('有沒有有機產品？','유기농 제품 있어요?','Yuginong jepum isseoyo?'),
+    mkItem('請問哪一層是食品區？','식품 코너는 몇 층이에요?','Sikpum koneoeneun myeot cheungieyeo?'),
+    mkItem('請問結帳台在哪裡？','계산대는 어디예요?','Gyesandae neun eodiyeyo?'),
+    mkItem('這個需要冷藏嗎？','이거 냉장 보관해야 해요?','Igeo naengjang bogwanhaeya haeyo?'),
+    mkItem('有沒有特價品？','할인 상품 있어요?','Harin sangpum isseoyo?'),
+    mkItem('可以打包嗎？','포장해 줄 수 있어요?','Pojang hae jul su isseoyo?'),
+    mkItem('請問這個在哪一區？','이거 어느 코너에 있어요?','Igeo eoneu koneoе isseoyo?'),
+    mkItem('這個多少克？','이거 몇 그램이에요?','Igeo myeot geuraeimiyeyo?'),
+    mkItem('可以刷外國信用卡嗎？','외국 신용카드 되나요?','Oeguk sinyong kadeu doenayo?'),
+    mkItem('有沒有免稅購物？','면세 쇼핑 돼요?','Myeonse syoping dwaeyo?'),
+    mkItem('請問賣不賣韓國人蔘？','한국 인삼 파나요?','Hanguk insam panayo?'),
+    mkItem('這個可以帶上飛機嗎？','이거 비행기에 가지고 탈 수 있어요?','Igeo bihaenggi e gajigo tal su isseoyo?'),
+    mkItem('有沒有更便宜的選擇？','더 저렴한 것 있어요?','Deo jeoryeomhan geot isseoyo?'),
+  ]},
+};
+
+/* ─────────── 全域狀態 ─────────── */
+const S={
+  cats:null, tabOrder:null, activeTab:null,
+  mode:'learn', favs:new Set(),
+  speechOK:false, rate:1.0,
+  editCats:false, drag:null, txPend:null,
+  editingCatId:null, pickedEmoji:'⭐'
+};
+const EMOJIS=['⭐','💬','🏪','🚇','🏖️','🎵','🛒','🍱','🏥','🎡','🌸','💊','📷','🚗','🎮','🗣️'];
+
+/* ─────────── 持久化 ─────────── */
+function save(){
+  try{localStorage.setItem('kr_v5',JSON.stringify({cats:S.cats,favs:[...S.favs],tabOrder:S.tabOrder}))}catch(e){}
+}
+function load(){
+  try{
+    const r=localStorage.getItem('kr_v5');
+    if(!r)return;
+    const d=JSON.parse(r);
+    if(d.cats)S.cats=d.cats;
+    if(d.favs)S.favs=new Set(d.favs);
+    if(d.tabOrder)S.tabOrder=d.tabOrder;
+  }catch(e){}
+}
+
+/* ─────────── INIT ─────────── */
+function init(){
+  if('speechSynthesis'in window){S.speechOK=true;speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
+  S.cats=JSON.parse(JSON.stringify(DEFAULTS));
+  S.tabOrder=Object.keys(DEFAULTS);
+  load();
+  Object.entries(DEFAULTS).forEach(([k,v])=>{
+    if(!S.cats[k])S.cats[k]=JSON.parse(JSON.stringify(v));
+    if(!S.tabOrder.includes(k))S.tabOrder.unshift(k);
+  });
+  S.tabOrder=S.tabOrder.filter(id=>S.cats[id]);
+  S.activeTab=S.tabOrder[0];
+  bindAll();
+  render();
+}
+
+/* ─────────── 事件綁定 ─────────── */
+function bindAll(){
+  document.querySelectorAll('.sp').forEach(b=>b.addEventListener('click',()=>{
+    S.rate=parseFloat(b.dataset.r);
+    document.querySelectorAll('.sp').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');toast('語速：'+b.textContent);
+  }));
+  document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{
+    S.mode=b.dataset.m;
+    document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('txBox').style.display=S.mode==='learn'?'':'none';
+    render();
+  }));
+  document.getElementById('txGo').addEventListener('click',doTranslate);
+  const ti=document.getElementById('txInput');
+  ti.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doTranslate()}});
+  ti.addEventListener('input',()=>{ti.style.height='auto';ti.style.height=Math.min(ti.scrollHeight,120)+'px'});
+  document.getElementById('txPlay').addEventListener('click',()=>{if(S.txPend)speak(S.txPend.kr,document.getElementById('txPlay'))});
+  document.getElementById('txSave').addEventListener('click',openSaveModal);
+  document.getElementById('catCancel').addEventListener('click',()=>document.getElementById('catModal').classList.remove('open'));
+  document.getElementById('saveCancel').addEventListener('click',()=>document.getElementById('saveModal').classList.remove('open'));
+  document.getElementById('saveConfirm').addEventListener('click',confirmSave);
+  document.addEventListener('click',()=>document.querySelectorAll('.move-menu.open').forEach(m=>m.classList.remove('open')));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   輔助①：解析 Google Translate API 回傳的巢狀陣列
+   回傳格式：
+     data[0]        → 翻譯段落陣列
+     data[0][i][0]  → 第 i 段的韓文譯文
+     data[0][i][2]  → 第 i 段的羅馬拼音 RR（有時為 null）
+   ═══════════════════════════════════════════════════════════════ */
+function parseGoogleResult(data){
+  let kr='', ro='';
+  if(!Array.isArray(data[0])) return {kr, ro};
+  data[0].forEach(seg=>{
+    if(seg[0]) kr+=seg[0];          // 韓文
+    if(seg[2]) ro+=seg[2]+' ';      // 羅馬拼音（RR 系統）
+  });
+  return {kr:kr.trim(), ro:ro.trim()};
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   輔助②：搜尋本地句庫
+   策略：
+     1. 精確比對（包含關鍵字）→ 最多回傳 5 筆
+     2. 比對優先順序：完整句 > 關鍵字包含
+   回傳：命中陣列 [{zh,kr,ro}, ...]，無命中回傳 []
+   ═══════════════════════════════════════════════════════════════ */
+function searchLocal(query){
+  const q=query.trim().toLowerCase();
+  if(!q) return [];
+  const hits=[];
+  for(const catId of S.tabOrder){
+    const cat=S.cats[catId];
+    if(!cat) continue;
+    for(const it of cat.items){
+      const zhLow=it.zh.toLowerCase();
+      // 精確包含 or 原文包含搜尋字
+      if(zhLow.includes(q) || q.includes(it.zh.toLowerCase())){
+        hits.push({zh:it.zh, kr:it.kr, ro:it.ro, catLabel:cat.emoji+' '+cat.label});
+        if(hits.length>=5) return hits; // 最多 5 筆，夠用就停
+      }
+    }
+  }
+  return hits;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   主函式：doTranslate
+   流程：
+     Step 1 → 搜尋本地句庫
+              ├ 有命中 → 顯示清單，點任一筆即填入結果區
+              └ 無命中 → Step 2
+     Step 2 → 呼叫 Google Translate 非官方 API
+              ├ 成功 → 填入韓文 + 羅馬拼音，開放「收藏」
+              └ 失敗 → 顯示 txError 紅字提示
+   ═══════════════════════════════════════════════════════════════ */
+async function doTranslate(){
+  const text=document.getElementById('txInput').value.trim();
+  if(!text){toast('請輸入中文句子或關鍵字 😊');return}
+
+  const go      = document.getElementById('txGo');
+  const loading = document.getElementById('txLoading');
+  const result  = document.getElementById('txResult');
+  const err     = document.getElementById('txError');
+  const srcBadge= document.getElementById('txSource');
+
+  // ── 重置 UI ──
+  result.classList.remove('show');
+  err.classList.remove('show');
+  srcBadge.style.display='none';
+  srcBadge.innerHTML='';
+  S.txPend=null;
+
+  // ── Step 1：搜尋本地句庫 ──
+  const hits=searchLocal(text);
+
+  if(hits.length>0){
+    /* 本地有命中 → 若只有 1 筆直接填入；多筆顯示可點清單 */
+    if(hits.length===1){
+      _fillResult(hits[0], 'local');
+    } else {
+      _showLocalList(hits);
+    }
+    return;
+  }
+
+  // ── Step 2：本地無命中，呼叫 Google Translate ──
+  go.disabled=true;
+  go.textContent='翻譯中…';
+  loading.classList.add('show');
+
+  try{
+    /*
+      Google Translate 非官方端點
+        client=gtx  → 免費，不需 API Key，瀏覽器直呼無 CORS 問題
+        sl=zh-TW    → 來源：繁體中文
+        tl=ko       → 目標：韓文
+        dt=t        → 回傳翻譯文字
+        dt=rm       → 回傳目標語言羅馬拼音（RR 系統）
+    */
+    const url=
+      'https://translate.googleapis.com/translate_a/single'
+      +'?client=gtx&sl=zh-TW&tl=ko&dt=t&dt=rm'
+      +'&q='+encodeURIComponent(text);
+
+    const resp=await fetch(url);
+    if(!resp.ok) throw new Error('伺服器回應 HTTP '+resp.status);
+
+    const data=await resp.json();
+    const {kr, ro}=parseGoogleResult(data);
+
+    if(!kr) throw new Error('翻譯結果為空，請換個說法試試');
+
+    // 若 Google 沒回傳羅馬拼音，用內建 fallback 轉換
+    const roFinal = ro || koreanToRomanFallback(kr);
+
+    _fillResult({zh:text, kr, ro:roFinal}, 'api');
+
+  }catch(e){
+    const isNet=e.message.includes('fetch')||e.message.includes('network')||e.message.includes('NetworkError');
+    err.textContent= isNet
+      ? '翻譯失敗，請檢查網路連線（Google 翻譯需要網路）'
+      : '翻譯失敗：'+e.message;
+    err.classList.add('show');
+
+  }finally{
+    go.disabled=false;
+    go.textContent='翻譯 ▶';
+    loading.classList.remove('show');
+  }
+}
+
+/* ── 將一筆結果填入翻譯結果區 ──
+   source: 'local' | 'api'                    */
+function _fillResult(item, source){
+  S.txPend={zh:item.zh, kr:item.kr, ro:item.ro};
+  document.getElementById('txKr').textContent=item.kr;
+  document.getElementById('txRo').textContent=item.ro||'';
+
+  const srcBadge=document.getElementById('txSource');
+  if(source==='local'){
+    srcBadge.innerHTML='<span class="tx-source-local">✅ 來自本地句庫'+(item.catLabel?' · '+item.catLabel:'')+'</span>';
+  } else {
+    srcBadge.innerHTML='<span class="tx-source-api">🌐 Google 翻譯</span>';
+  }
+  srcBadge.style.display='block';
+
+  const result=document.getElementById('txResult');
+  result.classList.add('show');
+
+  const pb=document.getElementById('txPlay');
+  pb.textContent='▶ 播放發音';
+  pb.classList.remove('playing');
+
+  // 隱藏本地清單（如果有的話）
+  const list=document.getElementById('txLocalList');
+  if(list) list.remove();
+}
+
+/* ── 顯示多筆本地命中清單，讓使用者點選 ── */
+function _showLocalList(hits){
+  // 移除舊清單
+  const old=document.getElementById('txLocalList');
+  if(old) old.remove();
+
+  const txBox=document.getElementById('txBox');
+  const listEl=document.createElement('div');
+  listEl.id='txLocalList';
+  listEl.className='tx-local-list';
+
+  const hint=document.createElement('div');
+  hint.className='tx-local-more';
+  hint.textContent='✦ 找到 '+hits.length+' 筆相關句子，點選任一筆使用：';
+  listEl.appendChild(hint);
+
+  hits.forEach(hit=>{
+    const row=document.createElement('div');
+    row.className='tx-local-item';
+    row.innerHTML=
+      '<div class="li-zh">'+hit.zh+'<span style="font-size:10px;color:var(--ink3);margin-left:6px">'+hit.catLabel+'</span></div>'
+      +'<div class="li-kr">'+hit.kr+'</div>'
+      +'<div class="li-ro">'+hit.ro+'</div>';
+    row.addEventListener('click',()=>{
+      document.getElementById('txInput').value=hit.zh;
+      _fillResult(hit,'local');
+      listEl.remove();
+    });
+    listEl.appendChild(row);
+  });
+
+  txBox.appendChild(listEl);
+  toast('找到 '+hits.length+' 筆相關句子 👆');
+}
+
+/* ─────────── 收藏 modal ─────────── */
+function openSaveModal(){
+  if(!S.txPend){toast('請先翻譯一個句子');return}
+  document.getElementById('savePreviewKr').textContent=S.txPend.kr;
+  document.getElementById('savePreviewRo').textContent=S.txPend.ro;
+  const sel=document.getElementById('saveCatSelect');
+  sel.innerHTML='';
+  S.tabOrder.forEach(id=>{
+    if(!S.cats[id])return;
+    const o=document.createElement('option');o.value=id;o.textContent=S.cats[id].emoji+' '+S.cats[id].label;sel.appendChild(o);
+  });
+  sel.value=S.activeTab;
+  document.getElementById('saveModal').classList.add('open');
+}
+function confirmSave(){
+  const cid=document.getElementById('saveCatSelect').value;
+  if(!cid||!S.txPend)return;
+  S.cats[cid].items.unshift({id:uid(),...S.txPend,fromTranslate:true});
+  S.activeTab=cid;
+  document.getElementById('saveModal').classList.remove('open');
+  save();renderTabs();render();
+  toast('已收藏到「'+S.cats[cid].emoji+' '+S.cats[cid].label+'」！');
+}
+
+/* ─────────── 分類管理 ─────────── */
+function openCatModal(catId){
+  S.editingCatId=catId||null;
+  const isEdit=!!catId;
+  document.getElementById('catModalTitle').textContent=isEdit?'編輯分類':'新增分類';
+  document.getElementById('catConfirm').textContent=isEdit?'確認修改':'確認新增';
+  if(isEdit){const c=S.cats[catId];document.getElementById('catNameInput').value=c.label;S.pickedEmoji=c.emoji||'⭐'}
+  else{document.getElementById('catNameInput').value='';S.pickedEmoji='⭐'}
+  const row=document.getElementById('emojiRow');row.innerHTML='';
+  EMOJIS.forEach(e=>{
+    const d=document.createElement('button');d.className='emoji-opt'+(e===S.pickedEmoji?' picked':'');d.textContent=e;d.type='button';
+    d.addEventListener('click',()=>{S.pickedEmoji=e;row.querySelectorAll('.emoji-opt').forEach(x=>x.classList.remove('picked'));d.classList.add('picked')});
+    row.appendChild(d);
+  });
+  document.getElementById('catModal').classList.add('open');
+  setTimeout(()=>document.getElementById('catNameInput').focus(),80);
+  document.getElementById('catConfirm').onclick=()=>{
+    const name=document.getElementById('catNameInput').value.trim();
+    if(!name){toast('請輸入分類名稱');return}
+    if(S.editingCatId){S.cats[S.editingCatId].label=name;S.cats[S.editingCatId].emoji=S.pickedEmoji}
+    else{const nid='cat_'+uid();S.cats[nid]={label:name,emoji:S.pickedEmoji,items:[]};S.tabOrder.push(nid);S.activeTab=nid}
+    document.getElementById('catModal').classList.remove('open');
+    save();renderTabs();render();toast(S.editingCatId?'分類已更新 ✔':'分類已新增！');
+  };
+}
+function deleteCat(id){
+  if(S.tabOrder.length<=1){toast('至少保留一個分類');return}
+  if(!confirm('確定刪除「'+S.cats[id].emoji+' '+S.cats[id].label+'」分類及其所有句子？'))return;
+  delete S.cats[id];S.tabOrder=S.tabOrder.filter(x=>x!==id);
+  if(S.activeTab===id)S.activeTab=S.tabOrder[0];
+  save();renderTabs();render();toast('分類已刪除');
+}
+
+/* ─────────── 句子操作 ─────────── */
+function moveItem(itemId,fromId,toId){
+  if(fromId===toId)return;
+  const fi=S.cats[fromId].items.findIndex(x=>x.id===itemId);if(fi<0)return;
+  const[it]=S.cats[fromId].items.splice(fi,1);S.cats[toId].items.push(it);
+  save();render();toast('已移動到「'+S.cats[toId].emoji+' '+S.cats[toId].label+'」');
+}
+function toggleFav(itemId){
+  S.favs.has(itemId)?S.favs.delete(itemId):S.favs.add(itemId);save();
+  document.querySelectorAll('.fav-btn[data-id="'+itemId+'"]').forEach(b=>{
+    b.classList.toggle('on',S.favs.has(itemId));b.title=S.favs.has(itemId)?'取消收藏':'加入收藏';
+  });
+}
+function deleteItem(itemId,catId){
+  S.cats[catId].items=S.cats[catId].items.filter(x=>x.id!==itemId);
+  save();render();toast('句子已刪除');
+}
+
+/* ─────────── 語音 ─────────── */
+function speak(text,btn){
+  if(!S.speechOK){toast('建議使用 Chrome 以支援韓語語音');return}
+  speechSynthesis.cancel();
+  document.querySelectorAll('.play-btn.playing').forEach(b=>{b.classList.remove('playing');b.textContent='▶'});
+  document.querySelectorAll('.b-play.playing').forEach(b=>{b.classList.remove('playing');b.textContent='▶ 播放'});
+  const pb=document.getElementById('txPlay');if(pb.classList.contains('playing')){pb.classList.remove('playing');pb.textContent='▶ 播放發音'}
+  const utt=new SpeechSynthesisUtterance(text);utt.lang='ko-KR';utt.rate=S.rate;utt.pitch=1;
+  const kv=speechSynthesis.getVoices().find(v=>/ko[-_]KR/i.test(v.lang));if(kv)utt.voice=kv;
+  if(btn){
+    btn.classList.add('playing');
+    if(btn.id==='txPlay')btn.textContent='⏸ 播放中';
+    else btn.textContent='⏸';
+  }
+  const reset=()=>{
+    if(!btn)return;btn.classList.remove('playing');
+    if(btn.id==='txPlay')btn.textContent='▶ 播放發音';
+    else if(btn.classList.contains('b-play'))btn.textContent='▶ 播放';
+    else btn.textContent='▶';
+  };
+  utt.onend=reset;utt.onerror=()=>{reset();toast('語音失敗，請改用 Chrome')};
+  speechSynthesis.speak(utt);
+}
+
+/* ─────────── RENDER ─────────── */
+function renderTabs(){
+  const bar=document.getElementById('tabsBar');bar.innerHTML='';
+  S.tabOrder.filter(id=>S.cats[id]).forEach(id=>{
+    const cat=S.cats[id];
+    const btn=document.createElement('button');btn.className='tab-btn'+(id===S.activeTab?' on':'');btn.dataset.id=id;
+    const lbl=document.createElement('span');lbl.textContent=cat.emoji+' '+cat.label;
+    lbl.addEventListener('dblclick',e=>{e.stopPropagation();openCatModal(id)});
+    btn.appendChild(lbl);
+    const del=document.createElement('button');del.className='tab-del';del.textContent='✕';del.type='button';
+    del.addEventListener('click',e=>{e.stopPropagation();deleteCat(id)});
+    btn.appendChild(del);
+    btn.addEventListener('click',()=>{S.activeTab=id;renderTabs();render()});
+    bar.appendChild(btn);
+  });
+  const add=document.createElement('button');add.className='tab-add';add.textContent='＋ 新增分類';
+  add.addEventListener('click',()=>openCatModal(null));bar.appendChild(add);
+  const et=document.createElement('button');et.className='tab-edit-toggle';
+  et.textContent=S.editCats?'✔ 完成':'✏️ 編輯分類';
+  et.addEventListener('click',()=>{S.editCats=!S.editCats;document.body.classList.toggle('edit-cats',S.editCats);renderTabs()});
+  bar.appendChild(et);
+}
+
+function render(){
+  renderTabs();
+  const cat=S.cats[S.activeTab];if(!cat)return;
+  const favCount=[...S.favs].filter(id=>cat.items.find(it=>it.id===id)).length;
+  document.getElementById('infoBar').innerHTML=
+    `<div class="info-chip"><span class="chip-dot"></span><strong>${cat.emoji} ${cat.label}</strong></div>`+
+    `<div class="info-chip">共 <strong>${cat.items.length}</strong> 個句子</div>`+
+    `<div class="info-chip">已收藏 <strong>${favCount}</strong> 個 ★</div>`;
+  const el=document.getElementById('cardsEl');el.innerHTML='';
+  if(S.mode==='learn')renderLearn(el,cat);
+  else renderChallenge(el,cat);
+}
+
+function renderLearn(root,cat){
+  if(!cat.items.length){
+    root.innerHTML='<div class="empty-state"><div class="big">📭</div>這個分類還沒有句子<br><small>用上方翻譯框翻譯後收藏，或從其他分類移動句子過來</small></div>';
+    return;
+  }
+  const list=document.createElement('div');list.className='learn-list';
+  cat.items.forEach((it,i)=>{
+    const card=document.createElement('div');
+    card.className='pc';card.style.animationDelay=(i*.025)+'s';
+    card.draggable=true;card.dataset.id=it.id;
+
+    const dh=document.createElement('span');dh.className='drag-handle';dh.textContent='⠿';dh.title='拖曳排序';card.appendChild(dh);
+    const num=document.createElement('div');num.className='pc-num';num.textContent=i+1;card.appendChild(num);
+    const body=document.createElement('div');body.className='pc-body';
+    body.innerHTML='<div class="pc-zh">'+it.zh+'</div><div class="pc-kr">'+it.kr+'</div><div class="pc-ro">'+it.ro+'</div>';
+    card.appendChild(body);
+    const acts=document.createElement('div');acts.className='pc-acts';
+
+    const pb=document.createElement('button');pb.className='icon-btn play-btn';pb.title='播放';pb.textContent='▶';
+    pb.addEventListener('click',()=>speak(it.kr,pb));acts.appendChild(pb);
+
+    const fb=document.createElement('button');fb.className='icon-btn fav-btn'+(S.favs.has(it.id)?' on':'');
+    fb.dataset.id=it.id;fb.title=S.favs.has(it.id)?'取消收藏':'加入收藏';fb.textContent='★';
+    fb.addEventListener('click',()=>toggleFav(it.id));acts.appendChild(fb);
+
+    const mw=document.createElement('div');mw.className='move-wrap';
+    const mb=document.createElement('button');mb.className='icon-btn move-btn';mb.title='移動到分類';mb.textContent='↗';
+    const menu=document.createElement('div');menu.className='move-menu';
+    S.tabOrder.filter(cid=>S.cats[cid]).forEach(cid=>{
+      const c=S.cats[cid];const mi=document.createElement('button');mi.className='move-item'+(cid===S.activeTab?' current':'');mi.type='button';
+      mi.textContent=c.emoji+' '+c.label+(cid===S.activeTab?' （目前）':'');
+      mi.addEventListener('click',e=>{e.stopPropagation();menu.classList.remove('open');moveItem(it.id,S.activeTab,cid)});
+      menu.appendChild(mi);
+    });
+    mb.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('.move-menu.open').forEach(m=>m.classList.remove('open'));menu.classList.toggle('open')});
+    mw.appendChild(mb);mw.appendChild(menu);acts.appendChild(mw);
+
+    const db=document.createElement('button');db.className='icon-btn del-btn'+(it.fromTranslate?' show':'');
+    db.title='刪除此句';db.textContent='🗑';
+    db.addEventListener('click',()=>{if(confirm('確定刪除這個句子？'))deleteItem(it.id,S.activeTab)});
+    acts.appendChild(db);
+    card.appendChild(acts);
+    list.appendChild(card);
+
+    card.addEventListener('dragstart',e=>{S.drag={id:it.id,cat:S.activeTab};card.classList.add('dragging');e.dataTransfer.effectAllowed='move'});
+    card.addEventListener('dragend',()=>{card.classList.remove('dragging');S.drag=null});
+    card.addEventListener('dragover',e=>{e.preventDefault();card.classList.add('drag-over')});
+    card.addEventListener('dragleave',()=>card.classList.remove('drag-over'));
+    card.addEventListener('drop',e=>{
+      e.preventDefault();card.classList.remove('drag-over');
+      if(!S.drag||S.drag.id===it.id||S.drag.cat!==S.activeTab)return;
+      const items=cat.items;
+      const fi=items.findIndex(x=>x.id===S.drag.id),ti=items.findIndex(x=>x.id===it.id);
+      if(fi<0||ti<0)return;items.splice(ti,0,items.splice(fi,1)[0]);
+      save();render();
+    });
+  });
+  root.appendChild(list);
+}
+
+function renderChallenge(root,cat){
+  if(!cat.items.length){root.innerHTML='<div class="empty-state"><div class="big">📭</div>這個分類還沒有句子</div>';return}
+  const intro=document.createElement('div');intro.className='challenge-intro';intro.textContent='✦ 看到中文，試著回想韓文——點擊翻牌確認！';root.appendChild(intro);
+  const grid=document.createElement('div');grid.className='ch-grid';
+  cat.items.forEach((it,i)=>{
+    const fc=document.createElement('div');fc.className='flip-card';fc.style.animationDelay=(i*.035)+'s';
+    const inner=document.createElement('div');inner.className='flip-inner';
+    const front=document.createElement('div');front.className='flip-front';
+    front.innerHTML='<div class="f-tag">中文</div><div class="f-zh">'+it.zh+'</div><div class="f-hint">👆 點擊看韓文</div>';
+    const back=document.createElement('div');back.className='flip-back';
+    back.innerHTML='<div class="b-kr">'+it.kr+'</div><div class="b-ro">'+it.ro+'</div>';
+    const bp=document.createElement('button');bp.className='b-play';bp.textContent='▶ 播放';
+    bp.addEventListener('click',e=>{e.stopPropagation();speak(it.kr,bp)});back.appendChild(bp);
+    inner.appendChild(front);inner.appendChild(back);fc.appendChild(inner);
+    fc.addEventListener('click',()=>fc.classList.toggle('flipped'));
+    grid.appendChild(fc);
+  });
+  root.appendChild(grid);
+}
+
+init();
+</script>
+</body>
+</html>
